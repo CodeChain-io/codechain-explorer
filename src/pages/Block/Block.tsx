@@ -15,6 +15,7 @@ import BlockTransactionList from "../../components/transaction/BlockTransactionL
 import CopyButton from "../../components/util/CopyButton/CopyButton";
 import HexString from "../../components/util/HexString/HexString";
 import { RequestBlock } from "../../request";
+import { isCanonicalBlockId } from "../../utils/BlockId";
 import { TransactionTypes } from "../../utils/Transactions";
 
 import "./Block.scss";
@@ -60,7 +61,7 @@ class Block extends React.Component<Props, State> {
         } = this.props;
         const { block, notFound } = this.state;
 
-        if (notFound) {
+        if (notFound || !isCanonicalBlockId(id)) {
             return (
                 <div>
                     <Error content={id.toString()} title="The block does not exist." />
